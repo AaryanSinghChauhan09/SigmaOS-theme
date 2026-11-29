@@ -14,3 +14,7 @@ cargo test
 ```
 
 Part of the SigmaOS multi-repository component ecosystem.
+
+## See Also
+
+- [SigmaOS-theme-engine](../SigmaOS-theme-engine/README.md) — theme engine- [SigmaOS-theme-registry](../SigmaOS-theme-registry/README.md) — theme registry
