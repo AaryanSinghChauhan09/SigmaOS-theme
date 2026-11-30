@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! SigmaOS-theme — Wallust-style dynamic theme engine.
 //!
 //! Color model, built-in presets (Catppuccin/Tokyo Night/Nord/…), palette
