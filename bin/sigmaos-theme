@@ -67,7 +67,7 @@ apply_theme() {
     fi
   else
     # Fallback: apply via config template
-    local theme_conf="$ROOT_DIR/config/omarchy/hyprland/colors.conf"
+    local theme_conf="$ROOT_DIR/config/sigmaos/hyprland/colors.conf"
     warn "wallust not installed; applying via colors.conf if available"
     if [ -f "$theme_conf" ]; then
       success "Colour config found; Hyprland will pick up changes on reload"
