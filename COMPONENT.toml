@@ -1,8 +1,11 @@
 [component]
-name = "SigmaOS-theme"
-version = "0.1.0"
-maturity = "alpha"
-tier = 5
-owner = "SigmaOS Team"
-purpose = "Visual theme management with accent colors, fonts, icons, and GTK theme support"
-dependencies = ["SigmaOS-desktop"]
+name        = "SigmaOS-theme"
+version     = "0.2.0"
+maturity    = "alpha"
+tier        = 5
+owner       = "SigmaOS Team"
+description = "Theme manager: apply, list, and persist desktop themes (GTK, icons, cursors, Hyprland)"
+
+[cross_references]
+consumed_by = ["SigmaOS-ISO", "SigmaOS-first-boot"]
+consumes    = ["SigmaOS-config-system"]

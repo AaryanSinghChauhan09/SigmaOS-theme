@@ -1,115 +1,82 @@
-//! SigmaOS-theme — Wallust-style theme CLI.
+#![forbid(unsafe_code)]
+// SPDX-License-Identifier: GPL-3.0-or-later
+//! `sigmaos-theme` — CLI for SigmaOS theme management.
 //!
-//! Usage:
-//!   sigmaos-theme list
-//!   sigmaos-theme current
-//!   sigmaos-theme apply <name>
-//!   sigmaos-theme cycle
-//!   sigmaos-theme css <name>      (print CSS vars)
-//!   sigmaos-theme hyprland <name> (print hyprland col.* lines)
-//!   sigmaos-theme colors <name>   (print 16 ANSI color indices)
+//! # Usage
+//! ```text
+//! sigmaos-theme list
+//! sigmaos-theme current
+//! sigmaos-theme apply <name>
+//! sigmaos-theme reset
+//! ```
+//!
+//! Set `SIGMAOS_LOG=debug` for verbose tracing output.
 
-use std::process::exit;
-use theme::{SigmaOSTheme, ThemeError};
+use std::process::ExitCode;
 
-fn usage() -> ! {
-    eprintln!("usage: sigmaos-theme <list|current|apply|cycle|css|hyprland|colors> [name]");
-    exit(2);
-}
+use sigmaos_theme::ThemeManager;
+use tracing_subscriber::EnvFilter;
 
-fn main() {
+fn main() -> ExitCode {
+    // Initialise structured logging.  `SIGMAOS_LOG` overrides the default
+    // level (warn).  Uses `SIGMAOS_LOG` as the env-filter var so the user
+    // never has to know about `RUST_LOG`.
+    tracing_subscriber::fmt()
+        .with_env_filter(
+            EnvFilter::try_from_env("SIGMAOS_LOG").unwrap_or_else(|_| EnvFilter::new("warn")),
+        )
+        .init();
+
     let args: Vec<String> = std::env::args().skip(1).collect();
     if args.is_empty() {
         usage();
+        return ExitCode::FAILURE;
     }
-    let state = SigmaOSTheme::state_path();
-    let mut themes = SigmaOSTheme::new();
-    themes.load_state(&state);
-    let cmd = args[0].as_str();
-    let name = args.get(1).map(|s| s.as_str());
 
-    let result: Result<(), String> = match cmd {
-        "list" => {
-            for t in themes.themes() {
-                println!(
-                    "{:<20} {:<5} {} colors",
-                    t.name,
-                    t.variant.label(),
-                    t.palette.len()
-                );
-            }
-            Ok(())
-        }
-        "current" => {
-            println!("{}", themes.status_line());
-            Ok(())
-        }
-        "apply" => {
-            let n = name.unwrap_or_else(|| usage());
-            themes
-                .apply(n)
-                .map(|_| println!("applied {n}"))
-                .map_err(|e| e.to_string())
-        }
-        "cycle" => match themes.cycle() {
-            Some(n) => {
-                println!("cycled -> {n}");
-                Ok(())
-            }
-            None => Err("no themes".into()),
-        },
-        "css" => {
-            let n = name.unwrap_or_else(|| usage());
-            match themes.get(n) {
-                Some(t) => {
-                    print!("{}", t.css_vars());
-                    Ok(())
-                }
-                None => Err(ThemeError::NoSuchTheme(n.into()).to_string()),
-            }
-        }
-        "hyprland" => {
-            let n = name.unwrap_or_else(|| usage());
-            match themes.get(n) {
-                Some(t) => {
-                    print!("{}", t.hyprland_colors());
-                    Ok(())
-                }
-                None => Err(ThemeError::NoSuchTheme(n.into()).to_string()),
-            }
-        }
-        "colors" => {
-            let n = name.unwrap_or_else(|| usage());
-            match themes.get(n) {
-                Some(t) => {
-                    let idx = t.terminal_colors();
-                    println!(
-                        "{}",
-                        idx.iter()
-                            .map(|i| i.to_string())
-                            .collect::<Vec<_>>()
-                            .join(" ")
-                    );
-                    Ok(())
-                }
-                None => Err(ThemeError::NoSuchTheme(n.into()).to_string()),
-            }
-        }
-        _ => usage(),
-    };
-
-    match result {
-        Ok(()) => {
-            // persist current theme after mutating commands
-            if matches!(cmd, "apply" | "cycle") {
-                if let Err(e) = themes.save_state(&state) {
-                    eprintln!("sigmaos-theme: warn: save state: {e}");
-                }
-            }
-        }
+    match run(&args) {
+        Ok(()) => ExitCode::SUCCESS,
         Err(e) => {
             eprintln!("sigmaos-theme: {e}");
-            exit(1);
+            ExitCode::FAILURE
         }
     }
+}
+
+fn run(args: &[String]) -> Result<(), Box<dyn std::error::Error>> {
+    let mut mgr = ThemeManager::new()?;
+
+    match args[0].as_str() {
+        "list" => {
+            for theme in mgr.list() {
+                println!(
+                    "{:<20}  gtk={:<45}  icons={:<15}  cursor={}",
+                    theme.name, theme.gtk_theme, theme.icon_theme, theme.cursor_theme
+                );
+            }
+        }
+        "current" => match mgr.current() {
+            Some(name) => println!("{name}"),
+            None => println!("(none)"),
+        },
+        "apply" => {
+            let name = args.get(1).ok_or("apply requires a theme name")?;
+            mgr.apply(name)?;
+            println!("Applied theme: {name}");
+        }
+        "reset" => {
+            mgr.reset()?;
+            println!("Theme reset.");
+        }
+        other => {
+            eprintln!("sigmaos-theme: unknown subcommand: {other}");
+            usage();
+            return Err("unknown subcommand".into());
+        }
+    }
+    Ok(())
+}
+
+fn usage() {
+    eprintln!("Usage: sigmaos-theme <list|current|apply <name>|reset>");
+    eprintln!("       SIGMAOS_LOG=debug sigmaos-theme ...   (verbose logging)");
 }
