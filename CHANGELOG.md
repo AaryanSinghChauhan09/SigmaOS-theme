@@ -6,10 +6,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-### Phase 3 improvements
-- Wiki documentation: replaced template filler in `sigmaos-theme_Wiki.md` and `theme_Wiki.md` with real, specific content covering API surface, configuration, apply flow, and cross-component integration.
-- CI: added `cargo audit` step (installs `cargo-audit` if needed) to detect known advisory vulnerabilities on every push/PR.
-- Cross-references: `COMPONENT.toml` `[cross_references]` section confirms `consumed_by = ["SigmaOS-ISO", "SigmaOS-first-boot"]` and `consumes = ["SigmaOS-config-system"]`.
+### Changed
+- Wiki: replaced template filler in `sigmaos-theme_Wiki.md` and `theme_Wiki.md` with real, specific content covering API surface, configuration, apply flow, and cross-component integration.
+- CI: moved `cargo-audit` install before the Cargo cache block (using `taiki-e/install-action`) and relocated the audit step before build/test so an advisory blocks CI before wasting compute on the full build.
+
+## [0.1.0] - 2026-12-02
 
 ### Added
 - `ThemeManager` struct with `new()`, `with_state_path()`, `list()`, `current()`, `apply()`, `reset()`.
@@ -26,8 +27,4 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Wiki: Home, Architecture, Development, Theme-Reference, Changelog.
 - `#![forbid(unsafe_code)]` at crate roots.
 - `SIGMAOS_WALLPAPER_DIR` and `SIGMAOS_THEME_APPLY_BIN` env-var overrides.
-
-## [0.1.0] - 2026-12-02
-
-### Added
 - Initial SigmaOS-theme component (Wallust-style color engine, palette presets).
