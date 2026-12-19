@@ -1,6 +1,6 @@
 ---
 name: sigmaos-theme-maintenance
-description: Maintain SigmaOS-theme (system): Theme manager: apply, list, and persist desktop themes (GTK, icons, cursors, Hyprland)
+description: "Maintain SigmaOS-theme (system): Theme manager: apply, list, and persist desktop themes (GTK, icons, cursors, Hyprland)"
 ---
 
 # SigmaOS-theme Maintenance & Parity Skill
