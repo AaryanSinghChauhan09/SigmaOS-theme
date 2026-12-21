@@ -9,3 +9,6 @@ description = "Theme manager: apply, list, and persist desktop themes (GTK, icon
 [cross_references]
 consumed_by = ["SigmaOS-ISO", "SigmaOS-first-boot"]
 consumes    = ["SigmaOS-config-system"]
+
+[maturity]
+status = "implemented"
