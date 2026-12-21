@@ -8,11 +8,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-theme
 - **Description:** Theme manager: apply, list, and persist desktop themes (GTK, icons, cursors, Hyprland)
-- **Implementation:** Rust crate — 2 source file(s), ~632 LOC
+- **Implementation:** Rust — 3 source file(s), ~738 LOC + 1 shell script(s), ~79 LOC
 - **Language:** rust · **Maturity:** unknown
 - **Tests:** `tests/` present · **CI workflows:** 1
 - **Last commit:** docs(readme): regenerate with extracted CLI usage (2026-12-21)
-- **Working tree:** clean
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
