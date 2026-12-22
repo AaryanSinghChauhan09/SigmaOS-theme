@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS Theming, Elementary/SigmaOS Design Tokens & Color Palettes
+- **Description:** Theme manager: apply, list, and persist desktop themes (GTK, icons, cursors, Hyprland)
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-theme` · Version `0.1.0` · Kind `theme_engine` · Category `Desktop`
 - **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
