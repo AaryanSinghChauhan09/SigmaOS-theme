@@ -3,7 +3,7 @@ name = "sigmaos-theme"
 version = "0.2.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS theme manager — apply, list, and persist desktop themes"
+description = "Theme manager: apply, list, and persist desktop themes (GTK, icons, cursors, Hyprland)"
 
 [[bin]]
 name = "sigmaos-theme"
