@@ -7,6 +7,9 @@
 
 use sigmaos_theme::{builtin_themes, ThemeError, ThemeManager};
 
+// Tests mutate process env vars; serialize them.
+static ENV_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 #[test]
 fn list_contains_three_builtin_themes() {
     let dir = tempfile::tempdir().unwrap();
@@ -28,6 +31,7 @@ fn current_returns_none_before_apply() {
 
 #[test]
 fn apply_unknown_returns_no_such_theme() {
+    let _g = ENV_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let dir = tempfile::tempdir().unwrap();
     let home_dir = dir.path().join("home");
     std::fs::create_dir_all(&home_dir).unwrap();
@@ -71,6 +75,7 @@ fn builtin_theme_names_match_swappable_toml() {
 
 #[test]
 fn state_is_written_as_json() {
+    let _g = ENV_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let dir = tempfile::tempdir().unwrap();
     let home_dir = dir.path().join("home");
     std::fs::create_dir_all(&home_dir).unwrap();
@@ -90,6 +95,7 @@ fn state_is_written_as_json() {
 
 #[test]
 fn reset_after_apply_clears_current() {
+    let _g = ENV_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let dir = tempfile::tempdir().unwrap();
     let home_dir = dir.path().join("home");
     std::fs::create_dir_all(&home_dir).unwrap();

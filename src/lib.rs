@@ -323,6 +323,11 @@ mod tests {
     use std::collections::BTreeSet;
     use std::path::Path;
 
+    use std::sync::Mutex;
+
+    // Tests mutate process env vars; serialize them.
+    static ENV_LOCK: Mutex<()> = Mutex::new(());
+
     // Helper: create a ThemeManager backed by a temp directory so tests are
     // isolated from $HOME and $XDG_STATE_HOME.
     fn manager_in(dir: &Path) -> ThemeManager {
@@ -368,6 +373,7 @@ mod tests {
 
     #[test]
     fn apply_sets_current_and_persists() {
+        let _g = ENV_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let dir = tempfile::tempdir().unwrap();
         // Override HOME so the symlink write lands in temp dir.
         let home_dir = dir.path().join("home");
@@ -396,6 +402,7 @@ mod tests {
 
     #[test]
     fn state_file_mode_is_0600() {
+        let _g = ENV_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         use std::os::unix::fs::PermissionsExt;
         let dir = tempfile::tempdir().unwrap();
         let home_dir = dir.path().join("home");
@@ -418,6 +425,7 @@ mod tests {
 
     #[test]
     fn reset_clears_current_and_state() {
+        let _g = ENV_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let dir = tempfile::tempdir().unwrap();
         let home_dir = dir.path().join("home");
         std::fs::create_dir_all(&home_dir).unwrap();
