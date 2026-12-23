@@ -5,6 +5,7 @@ maturity    = "alpha"
 tier        = 5
 owner       = "SigmaOS Team"
 description = "Theme manager: apply, list, and persist desktop themes (GTK, icons, cursors, Hyprland)"
+license = "GPL-3.0-or-later"
 
 [cross_references]
 consumed_by = ["SigmaOS-ISO", "SigmaOS-first-boot"]
