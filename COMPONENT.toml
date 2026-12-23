@@ -1,7 +1,6 @@
 [component]
 name        = "SigmaOS-theme"
 version     = "0.2.0"
-maturity    = "alpha"
 tier        = 5
 owner       = "SigmaOS Team"
 description = "Theme manager: apply, list, and persist desktop themes (GTK, icons, cursors, Hyprland)"
