@@ -1,7 +1,7 @@
 # SigmaOS-theme
 
 - **Description:** Theme manager: apply, list, and persist desktop themes (GTK, icons, cursors, Hyprland)
-- **Language:** Rust · **Maturity:** implemented
+- **Language:** Rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~632 non-empty LOC
 - **Tests:** `tests/` present
 - **Provides:** `sigmaos-theme`
